@@ -1,0 +1,13 @@
+{
+  "name": "minimal-spec",
+  "owner": {
+    "name": "Zygarden"
+  },
+  "plugins": [
+    {
+      "name": "minimal-spec",
+      "source": "./",
+      "description": "Spec-driven changes with specs short enough to review in a minute: rules, example tables, plain wording."
+    }
+  ]
+}
