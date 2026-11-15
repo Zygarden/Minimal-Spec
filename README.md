@@ -10,19 +10,19 @@ Most spec workflows produce more text than anyone wants to review, and code leak
 - **Behavior, never code.** What a user or caller can notice. For an API or CLI that includes paths, fields, status and error codes, or commands, flags and exit codes; it never includes class names, enums or database tables.
 
 ```markdown
-### Requirement: Create request validation
-The system must reject an invalid create request with a 400 and create no short link.
+### Requirement: Item validation
+The system must never save an invalid item.
 
 #### Scenario: Field values
-- **WHEN** a client creates a short link with <field> = <value>
-- **THEN** the response is <result>
+- **WHEN** a user saves an item with <field> = <value>
+- **THEN** <result>
 
 | field | value | result |
 |---|---|---|
-| url | not absolute http/https | 400 validation error |
-| url | http/https on a host that is not allowed | 400 `HostNotAllowed` |
-| title | 300 characters | 201 |
-| title | 301 characters | 400 validation error |
+| name | empty | the user is told a name is needed |
+| name | the name of another item | the user is told the name is taken |
+| name | 100 characters | the item is saved |
+| name | 101 characters | the user is told the name is too long |
 ```
 
 ## Workflow
