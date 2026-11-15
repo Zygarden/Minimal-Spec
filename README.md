@@ -1,6 +1,6 @@
 # minimal-spec
 
-Spec-driven changes for coding agents, with specs short enough to review in a minute.
+Behavior-spec-driven changes for coding agents, with specs short enough to review in a minute.
 
 Most spec workflows produce more text than anyone wants to review, and code leaks into the specs. minimal-spec keeps one reviewed file per change, `behavior.md`, and keeps it short:
 

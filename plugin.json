@@ -2,10 +2,10 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "minimal-spec",
   "version": "0.1.0",
-  "description": "Spec-driven changes with specs short enough to review in a minute: rules, example tables, plain wording.",
+  "description": "Behavior-spec-driven changes with specs short enough to review in a minute: rules, example tables, plain wording.",
   "author": {
     "name": "Zygarden"
   },
   "license": "MIT",
-  "keywords": ["spec", "specification", "spec-driven-development", "workflow"]
+  "keywords": ["spec", "specification", "spec-driven-development", "behavior-driven-development", "specification-by-example", "workflow"]
 }

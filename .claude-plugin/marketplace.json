@@ -7,7 +7,7 @@
     {
       "name": "minimal-spec",
       "source": "./",
-      "description": "Spec-driven changes with specs short enough to review in a minute: rules, example tables, plain wording."
+      "description": "Behavior-spec-driven changes with specs short enough to review in a minute: rules, example tables, plain wording."
     }
   ]
 }
