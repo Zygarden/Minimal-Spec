@@ -12,7 +12,7 @@ For each draft sentence, ask who would notice if it stopped being true. If a use
 | What a module, an API or the data guarantees to callers | `behavior.md` |
 | How to build, run or test the project itself (commands, flags, environment variables) | the project's agent instructions |
 | Why one option was chosen over another | `decisions.md` |
-| How code is structured or built, or which type or file holds what | the project's skill for that area, or nowhere: the code says it |
+| How code is structured or built, or which type or file holds what | the project's skill for that area, or `brief.md`/`tasks.md` until it is built, then nowhere: the code says it |
 
 Write the outcome, never the mechanism. A mechanism ("the button is disabled", "stored in a database", "read from `data.json`") can change without anyone noticing; the outcome ("the user is told a name is needed", "items survive a restart") is what a test can hold.
 

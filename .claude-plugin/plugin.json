@@ -1,6 +1,6 @@
 {
   "name": "minimal-spec",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Behavior-spec-driven changes with specs short enough to review in a minute: rules, example tables, plain wording.",
   "author": {
     "name": "Zygarden"
