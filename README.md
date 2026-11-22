@@ -37,6 +37,8 @@ Three skills:
 
 Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, and `decisions.md`, the why behind it. `changes/` only holds work in progress.
 
+**What you review.** You review `behavior.md` and `decisions.md`. Architecture and implementation are deliberately left out: they drift as the code changes and would make the specs long. To steer them, set that up yourself, for example with architecture rules in your agent instructions, project skills or a code review step.
+
 Project specifics (test command, commit conventions, ticket tracker) come from your project's agent instructions, such as `AGENTS.md` or `CLAUDE.md`.
 
 ## Install

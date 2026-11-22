@@ -17,6 +17,6 @@ Read `changes/<name>/brief.md`, `behavior.md` (if there is one) and `tasks.md` f
 
 While applying:
 
-- Stop and ask before changing the design, module layering or build configuration, or contradicting `behavior.md`. Ask once for a whole set of structural changes, listing each module, dependency and configuration edit. If behavior changes, update `behavior.md` and `decisions.md` with the user first, rewriting a changed decision rather than appending history.
+- Stop and ask before changing the design, module layering, build configuration, agent instructions, rules, skills or CI, or contradicting `behavior.md`. Ask once for a whole set of structural changes, listing each module, dependency and configuration edit. If behavior changes, update `behavior.md` and `decisions.md` with the user first, rewriting a changed decision rather than appending history.
 - Follow the project's agent instructions (`AGENTS.md`, `CLAUDE.md` or similar) for build, lint, format, test and commit conventions, and use the project's skills for what you touch.
 - Run tests. Install, launch or drive the running app only when the project's agent instructions or the user say so; otherwise say what to check.
