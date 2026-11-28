@@ -19,7 +19,7 @@ Always true, never written in a PR:
 
 ## Tier
 
-The repo's rules (a CODEOWNERS-style file mapping paths to tiers, or the project's agent instructions) set the tier: `critical`, `risky` or `routine`. The highest match in the diff wins; judge by the diff, not the plan.
+The tier rules live in `specs/tiers`: CODEOWNERS-style lines of a path glob and a tier (`critical`, `risky` or `routine`), with `* routine` as the default. The highest match in the diff wins; judge by the diff, not the plan. Without that file, judge by the diff.
 
 You may raise the tier, with a one-line reason. You never lower it.
 
