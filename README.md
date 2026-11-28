@@ -34,7 +34,7 @@ Four skills:
 | `change-start` | Shapes a change with you in `changes/<name>/`: brief, behavior, decisions, tasks. |
 | `change-apply` | Implements the tasks test-first in the workspace the brief names: current branch, new branch or worktree. |
 | `change-archive` | Merges `behavior.md` into `specs/<feature>/spec.md` and `decisions.md` into `specs/<feature>/decisions.md`, deletes the change, and commits. |
-| `pr` | Writes a short pull request description: the tier, what to read, the evidence, what to check by hand. |
+| `pr` | Writes a pull request description that states only what differs from the standing review route. |
 
 Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, and `decisions.md`, the why behind it. `changes/` only holds work in progress.
 
