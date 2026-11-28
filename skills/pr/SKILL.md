@@ -19,7 +19,7 @@ Always true, never written in a PR:
 
 ## Tier
 
-The tier rules live in `specs/tiers`: CODEOWNERS-style lines of a path glob and a tier (`critical`, `risky` or `routine`), with `* routine` as the default. The highest match in the diff wins; judge by the diff, not the plan. Without that file, judge by the diff.
+The tier rules live in `specs/tiers`, one rule per line: a path glob and a tier (`critical`, `risky` or `routine`), with `* routine` as the default. The highest match in the diff wins; judge by the diff, not the plan. Without that file, judge by the diff.
 
 You may raise the tier, with a one-line reason. You never lower it.
 
