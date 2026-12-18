@@ -36,7 +36,7 @@ Four skills:
 | `change-archive` | Merges `behavior.md` into `specs/<feature>/spec.md` and `decisions.md` into `specs/<feature>/decisions.md`, deletes the change, and commits. |
 | `pr` | Writes a pull request description with only what the reviewer must do beyond the usual review. |
 
-Tiers come from `specs/tiers`. For more reliable tiers, run a separate classifier agent that assigns each changed file its tier before the PR is written.
+The PR skill has the agent analyse the diff block by block and name the few blocks the reviewer must look at.
 
 Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, and `decisions.md`, the why behind it. `changes/` only holds work in progress.
 

@@ -17,20 +17,26 @@ Always true, never written in a PR:
 - Trust the project's checks (format, lint, tests) for everything else.
 - Skip generated files, and skip `changes/`: archive removes it.
 
-## Tier
+## What to look at
 
-The tier rules live in `specs/tiers`, one rule per line: a path glob and a tier (`critical`, `risky` or `routine`), with `* routine` as the default. The PR's tier is the highest tier of any changed file; judge by the diff, not the plan. Without that file, every file is routine.
+Analyse the diff and judge each new or changed block (function, item, script step) as `critical`, `risky` or `routine`. Never judge by file or path.
 
-You may raise the tier, with a one-line reason. You never lower it.
+- Only new or changed lines count. Moved code is routine.
+- Plain constants, test allowlist entries, template markup and thin wrappers over a vetted library call start routine.
+- A whole feature is never critical. Boilerplate is routine.
+- Critical: the block handles auth or permissions, secrets or tokens, runs processes or shell commands, deletes data, migrates data, moves money, does crypto, or takes input from outside a trust boundary.
+- Risky: the block handles concurrency, error handling or fallbacks, network or other external I/O, stored data formats, CI, build or release scripts, public API or config changes, or agent instructions and rules.
+- Critical or risky only for the few blocks that truly need the reviewer.
+- Judge by the diff, not the plan.
 
-A change to the tier rules is always critical.
+The PR's tier is the highest of its blocks.
 
 ## What a description may contain
 
 Include a part only when it differs from the route. Omit the rest.
 
-- **Tier**, when not routine, with the rule or reason that set it.
-- **Also read**: files or areas beyond the route, each with the one question to answer there ("is this migration reversible?").
+- **Tier**, when not routine.
+- **Look at**: each critical or risky block by name, with the one question to answer there ("is this migration reversible?").
 - **By hand**: what the checks cannot cover.
 - **Not verified**: what was not run or checked.
 - **Visual**: only when it shows something the spec text does not, such as a flow or structure that is hard to see in prose. The smallest one that works (pseudocode, call tree, file tree, diff sketch or Mermaid). Most PRs have none.
