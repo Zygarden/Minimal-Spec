@@ -24,6 +24,8 @@ Analyse the diff and judge each new or changed block (function, item, script ste
 - Only new or changed lines count. Moved code is routine.
 - Plain constants, test allowlist entries, template markup and thin wrappers over a vetted library call start routine.
 - A whole feature is never critical. Boilerplate is routine.
+- Critical: the block handles auth or permissions, secrets or tokens, runs processes or shell commands, deletes data, migrates data, moves money, does crypto, or takes input from outside a trust boundary.
+- Risky: the block handles concurrency, error handling or fallbacks, network or other external I/O, stored data formats, CI, build or release scripts, public API or config changes, or agent instructions and rules.
 - Critical or risky only for the few blocks that truly need the reviewer.
 - Judge by the diff, not the plan.
 
