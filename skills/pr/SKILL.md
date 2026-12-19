@@ -28,6 +28,10 @@ Analyse the diff and judge each new or changed block (function, item, script ste
 - Risky: the block handles concurrency, error handling or fallbacks, network or other external I/O, stored data formats, CI, build or release scripts, public API or config changes, or agent instructions and rules.
 - Critical or risky only for the few blocks that truly need the reviewer.
 - Judge by the diff, not the plan.
+- A block can be right on its own and still fail where it meets something else. For each critical or risky block, ask:
+  - Who runs it, as which user, on the real OS? Privileged ports, service managers, accounts and permissions behave differently there than in tests.
+  - What does the version already installed do with it? An updater, a config format or a file list runs across two releases.
+  - Which settings in other files does it depend on? Name the files that meet in **Look at**.
 
 The PR's tier is the highest of its blocks.
 
