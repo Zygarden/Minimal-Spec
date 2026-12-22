@@ -11,9 +11,9 @@ description: >
 
 Read `changes/<name>/brief.md`, `behavior.md` and `flow.md` (if there are any) and `tasks.md` first. If the name is unclear, list `changes/` and ask. Stop and ask if the brief's open questions or dependencies are unresolved, or if it has no `Workspace`. Work where `Workspace` says.
 
-1. **Implement** the task groups in order without stopping between them; stop only for what "While applying" below says. Write a failing test from a `behavior.md` example or scenario, see it fail for the expected reason, then write the code. Each example and scenario gets at least one test, at whatever level fits (unit, integration, end-to-end). Name tests in the words of the requirement and case, so they can be traced. Tick tasks off as they finish.
+1. **Implement** the task groups in order without stopping between them; stop only for what "While applying" below says. Write a failing test from a `behavior.md` scenario or table row, see it fail for the expected reason, then write the code. Each scenario and table row gets at least one test, at whatever level fits (unit, integration, end-to-end). Name tests in the words of the requirement and case, so they can be traced. Tick tasks off as they finish.
 2. **Review**: unless the user said they review it themselves, run a code review after the last group with whatever review tool or skill the project uses.
-3. **Finish**: check every example and scenario has at least one test, list any that cannot be automated as not verified, run the project's test command, and report the result as it is, including what you could not verify. Then say it is ready for `change-archive`.
+3. **Finish**: check every scenario and table row has at least one test, list any that cannot be automated as not verified, run the project's test command, and report the result as it is, including what you could not verify. Then say it is ready for `change-archive`.
 
 While applying:
 

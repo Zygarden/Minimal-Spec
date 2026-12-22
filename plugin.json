@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "minimal-spec",
   "version": "0.6.0",
-  "description": "Behavior-spec-driven changes with specs short enough to review in a minute: rules, one line per case, plain wording.",
+  "description": "Behavior-spec-driven changes with specs short enough to review in a minute: rules, example tables, plain wording.",
   "author": {
     "name": "Zygarden"
   },
