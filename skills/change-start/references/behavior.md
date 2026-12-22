@@ -59,7 +59,7 @@ When a user saves an item with:
 - **Requirement**: `### <name>`, then one rule sentence with "must" or "never". The rule states the intent; examples and scenarios illustrate it. The rule never lists cases, status codes or values that they already state: say it once, in the place a test reads it. Every requirement has at least one example or scenario, and each of those gets at least one test.
 - **Examples**: the default. One line with the shared condition, ending in a colon, then one `case → outcome` line per case. An outcome never hides a different flow. No tables: specs must read well as plain text.
 - **Scenario**: `#### Scenario: <name>` with **WHEN** and **THEN** lines, only when the steps matter, and **GIVEN** only for a precondition the reader would not assume.
-- **Terms**: a `### Terms` list at the top of a feature section defines every term an example or scenario relies on that a reader could read two ways. Define once, then use only that term.
+- **Terms**: a `### Terms` list at the top of a feature section defines every term an example or scenario relies on that a reader could read two ways. Define once, then use only that term. A term another feature already defines is linked, not copied, written as it will read in the merged spec: `- **paid order**: see [checkout](../checkout/spec.md#terms)`.
 - **Older specs** may use `### Requirement: <name>` headings and tables. Rewrite a requirement to this format when a change touches it; leave the others.
 - Name people by role or as "user A", never real names.
 

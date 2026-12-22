@@ -23,18 +23,19 @@ When a user saves an item with:
 
 ## Workflow
 
-Four skills:
+Five skills:
 
 | Skill | Does |
 |---|---|
 | `change-start` | Shapes a change with you in `changes/<name>/`: brief, behavior, flowcharts, decisions, tasks. |
 | `change-apply` | Implements the tasks test-first in the workspace the brief names: current branch, new branch or worktree. |
 | `change-archive` | Merges `behavior.md` into `specs/<feature>/spec.md` and does the same for `flow.md` and `decisions.md`, deletes the change, and commits. |
+| `spec-split` | Splits a feature that has grown too big into smaller ones, moving text without changing behavior. |
 | `pr` | Writes a pull request description with only what the reviewer must do beyond the usual review. |
 
 The PR skill has the agent analyse the diff block by block and name the few blocks the reviewer must look at.
 
-Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, `decisions.md`, the why behind it, and `flow.md` when there is a flow to show. `changes/` only holds work in progress.
+Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, `decisions.md`, the why behind it, and `flow.md` when there is a flow to show. A term that several features use is defined in one and linked from the others, and `specs/map.md` draws those links so you can see which features rely on each other. `changes/` only holds work in progress.
 
 **What you review.** You review `behavior.md` and `decisions.md`, with `flow.md` as a visual aid. Architecture and implementation are deliberately left out: they drift as the code changes and would make the specs long. To steer them, set that up yourself, for example with architecture rules in your agent instructions, project skills or a code review step.
 
