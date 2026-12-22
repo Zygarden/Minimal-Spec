@@ -45,22 +45,26 @@ Removes: items: Old Requirement Name
 ### Terms
 - **active item**: an item that is not archived.
 
-### Item validation
+### Requirement: Item validation
 The system must never save an invalid item.
 
-When a user saves an item with:
-- no name → they are told a name is needed
-- the name of another active item → they are told the name is taken
-- the name of an archived item → the item is saved
-- a 100-character name → the item is saved
-- a 101-character name → they are told the name is too long
+#### Scenario: Field values
+- **WHEN** a user saves an item with <field> = <value>
+- **THEN** <result>
+
+| field | value | result |
+|---|---|---|
+| name | empty | the user is told a name is needed |
+| name | the name of another active item | the user is told the name is taken |
+| name | the name of an archived item | the item is saved |
+| name | 100 characters | the item is saved |
+| name | 101 characters | the user is told the name is too long |
 ```
 
-- **Requirement**: `### <name>`, then one rule sentence with "must" or "never". The rule states the intent; examples and scenarios illustrate it. The rule never lists cases, status codes or values that they already state: say it once, in the place a test reads it. Every requirement has at least one example or scenario, and each of those gets at least one test.
-- **Examples**: the default. One line with the shared condition, ending in a colon, then one `case → outcome` line per case. An outcome never hides a different flow. No tables: specs must read well as plain text.
-- **Scenario**: `#### Scenario: <name>` with **WHEN** and **THEN** lines, only when the steps matter, and **GIVEN** only for a precondition the reader would not assume.
-- **Terms**: a `### Terms` list at the top of a feature section defines every term an example or scenario relies on that a reader could read two ways. Define once, then use only that term.
-- **Older specs** may use `### Requirement: <name>` headings and tables. Rewrite a requirement to this format when a change touches it; leave the others.
+- **Requirement**: `### Requirement: <name>`, then one rule sentence with "must" or "never". The rule states the intent; scenarios illustrate it. The rule never lists cases, status codes or values that its scenarios or table already state: say it once, in the place a test reads it.
+- **Scenario**: `#### Scenario: <name>` with **WHEN** and **THEN** lines, and **GIVEN** only for a precondition the reader would not assume. Every requirement has at least one. Each scenario, and each table row, gets at least one test.
+- **Example table**: when scenarios differ only in values, write one scenario with `<placeholder>`s and a table directly under it, one row per case. When the steps differ, write a separate scenario. A row never hides a different flow in its result column.
+- **Terms**: a `### Terms` list at the top of a feature section defines every term a scenario relies on that a reader could read two ways. Define once, then use only that term.
 - Name people by role or as "user A", never real names.
 
 ## Flow

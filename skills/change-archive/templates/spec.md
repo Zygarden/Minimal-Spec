@@ -10,12 +10,9 @@ Flow: [flow.md](flow.md) <!-- delete this line if there is no flow.md -->
 
 ## Requirements
 
-### <!-- requirement name -->
+### Requirement: <!-- requirement name -->
 <!-- One rule sentence with "must" or "never". -->
 
-<!-- Shared condition, ending in a colon: -->
-- <!-- case --> → <!-- expected outcome -->
-
-#### Scenario: <!-- scenario name, only when the steps matter -->
+#### Scenario: <!-- scenario name -->
 - **WHEN** <!-- condition -->
 - **THEN** <!-- expected outcome -->

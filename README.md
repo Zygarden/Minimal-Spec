@@ -4,21 +4,26 @@ Behavior-spec-driven changes for coding agents, with specs short enough to revie
 
 Most spec workflows produce more text than anyone wants to review, and code leaks into the specs. minimal-spec keeps one reviewed file per change, `behavior.md`, and keeps it short:
 
-- **A rule, then examples.** Each requirement is one sentence. Examples illustrate it.
-- **One line per case.** Examples are plain lists that read well with or without rendering. Scenarios with steps are only for cases where the steps matter.
+- **A rule, then examples.** Each requirement is one sentence. Scenarios illustrate it.
+- **Example tables.** Cases that differ only in values share one scenario with a table, one row per case.
 - **Flowcharts on demand.** A real flow gets a chart in a separate `flow.md`, linked from the spec, so you open it when you want it.
 - **Plain wording.** Short active sentences, one term per concept, no filler.
 - **Behavior, never code.** What a user or caller can notice. For an API or CLI that includes paths, fields, status and error codes, or commands, flags and exit codes; it never includes class names, enums or database tables.
 
 ```markdown
-### Item validation
+### Requirement: Item validation
 The system must never save an invalid item.
 
-When a user saves an item with:
-- no name → they are told a name is needed
-- the name of another item → they are told the name is taken
-- a 100-character name → the item is saved
-- a 101-character name → they are told the name is too long
+#### Scenario: Field values
+- **WHEN** a user saves an item with <field> = <value>
+- **THEN** <result>
+
+| field | value | result |
+|---|---|---|
+| name | empty | the user is told a name is needed |
+| name | the name of another item | the user is told the name is taken |
+| name | 100 characters | the item is saved |
+| name | 101 characters | the user is told the name is too long |
 ```
 
 ## Workflow
@@ -70,7 +75,7 @@ The skills follow the Agent Skills format: copy or link the folders in `skills/`
 minimal-spec builds on ideas from:
 
 - [OpenSpec](https://github.com/Fission-AI/OpenSpec): the requirement and scenario layout, and the cycle of changes merging into living specs.
-- [Gherkin](https://cucumber.io/docs/gherkin/): examples that share one scenario and differ only in values.
+- [Gherkin](https://cucumber.io/docs/gherkin/): example tables for scenarios that differ only in values.
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/): the wording rules are inspired by it. minimal-spec does not use its controlled dictionary and does not claim compliance.
 - [Emmett's agent skills](https://github.com/event-driven-io/emmett/tree/main/.agents/skills) by Oskar Dudycz: questions that explain why they matter, asking about conflicting edits, and stopping when a requirement costs too much.
 
