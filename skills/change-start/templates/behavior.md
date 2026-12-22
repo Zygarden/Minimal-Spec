@@ -1,5 +1,6 @@
 <!--
 Behavior only, no code. Describe the system as it is after this change, not as a diff.
+Include only new and changed requirements, each written in full. Never copy unchanged ones: archive keeps them.
 Name the feature folders from specs/ that this change touches.
 Each example and each scenario gets at least one test.
 -->

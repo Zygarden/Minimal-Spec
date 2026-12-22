@@ -34,6 +34,8 @@ When a sentence mixes an outcome with a mechanism, keep the outcome and move the
 
 ## Format
 
+Include only new and changed requirements, each written in full. Never copy unchanged ones: archive keeps them.
+
 ```markdown
 Merges into: items
 Removes: items: Old Requirement Name
