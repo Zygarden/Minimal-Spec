@@ -28,13 +28,14 @@ The system must never save an invalid item.
 
 ## Workflow
 
-Four skills:
+Five skills:
 
 | Skill | Does |
 |---|---|
 | `change-start` | Shapes a change with you in `changes/<name>/`: brief, behavior, flowcharts, decisions, tasks. |
 | `change-apply` | Implements the tasks test-first in the workspace the brief names: current branch, new branch or worktree. |
 | `change-archive` | Merges `behavior.md` into `specs/<feature>/spec.md` and does the same for `flow.md` and `decisions.md`, deletes the change, and commits. |
+| `spec-split` | Splits a feature that has grown too big into smaller ones, moving text without changing behavior. |
 | `pr` | Writes a pull request description with only what the reviewer must do beyond the usual review. |
 
 The PR skill has the agent analyse the diff block by block and name the few blocks the reviewer must look at.

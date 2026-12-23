@@ -65,6 +65,7 @@ The system must never save an invalid item.
 - **Scenario**: `#### Scenario: <name>` with **WHEN** and **THEN** lines, and **GIVEN** only for a precondition the reader would not assume. Every requirement has at least one. Each scenario, and each table row, gets at least one test.
 - **Example table**: when scenarios differ only in values, write one scenario with `<placeholder>`s and a table directly under it, one row per case. When the steps differ, write a separate scenario. A row never hides a different flow in its result column.
 - **Terms**: a `### Terms` list at the top of a feature section defines every term a scenario relies on that a reader could read two ways. Define once, then use only that term.
+- **Already in another feature**: before writing a requirement or term, check whether another feature's spec already has it. If so, ask the user: reuse it, or write a separate one? Never copy it without asking. To reuse it, keep the heading or term and link to the owner instead of repeating the text: `See [checkout](../checkout/spec.md).` A reused requirement needs no scenarios of its own.
 - Name people by role or as "user A", never real names.
 
 ## Flow
