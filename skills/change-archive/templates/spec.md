@@ -1,5 +1,7 @@
 # <!-- feature --> Specification
 
+Flow: [flow.md](flow.md) <!-- delete this line if there is no flow.md -->
+
 ## Purpose
 <!-- One or two sentences: what this feature lets someone do, and which part of the code it covers. -->
 

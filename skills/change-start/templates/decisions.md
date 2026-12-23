@@ -1,9 +1,11 @@
 <!-- One entry per decision, newest first. No code, no class or file names. -->
 
-## YYYY-MM-DD: <!-- the decision in a few words -->
+## YYYY-MM-DD: <!-- the decision itself, as a short statement -->
+Supersedes: <!-- date and heading of the decision this one reverses; delete this line if none -->
 
-**Decision:** <!-- what was decided -->
+Why: <!-- the situation and the reason, in two or three sentences at most -->
 
-**Why:** <!-- the reason -->
+Accepted downside: <!-- what this costs; delete this line if there is none -->
 
-**Alternatives rejected:** <!-- each alternative and why it lost -->
+Rejected:
+- <!-- alternative -->: <!-- why it lost -->

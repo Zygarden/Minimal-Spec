@@ -6,6 +6,7 @@ Most spec workflows produce more text than anyone wants to review, and code leak
 
 - **A rule, then examples.** Each requirement is one sentence. Scenarios illustrate it.
 - **Example tables.** Cases that differ only in values share one scenario with a table, one row per case.
+- **Flowcharts on demand.** A real flow gets a chart in a separate `flow.md`, linked from the spec, so you open it when you want it.
 - **Plain wording.** Short active sentences, one term per concept, no filler.
 - **Behavior, never code.** What a user or caller can notice. For an API or CLI that includes paths, fields, status and error codes, or commands, flags and exit codes; it never includes class names, enums or database tables.
 
@@ -31,16 +32,18 @@ Four skills:
 
 | Skill | Does |
 |---|---|
-| `change-start` | Shapes a change with you in `changes/<name>/`: brief, behavior, decisions, tasks. |
+| `change-start` | Shapes a change with you in `changes/<name>/`: brief, behavior, flowcharts, decisions, tasks. |
 | `change-apply` | Implements the tasks test-first in the workspace the brief names: current branch, new branch or worktree. |
-| `change-archive` | Merges `behavior.md` into `specs/<feature>/spec.md` and `decisions.md` into `specs/<feature>/decisions.md`, deletes the change, and commits. |
+| `change-archive` | Merges `behavior.md` into `specs/<feature>/spec.md` and does the same for `flow.md` and `decisions.md`, deletes the change, and commits. |
 | `pr` | Writes a pull request description with only what the reviewer must do beyond the usual review. |
 
 The PR skill has the agent analyse the diff block by block and name the few blocks the reviewer must look at.
 
-Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, and `decisions.md`, the why behind it. `changes/` only holds work in progress.
+Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, `decisions.md`, the why behind it, and `flow.md` when there is a flow to show. `changes/` only holds work in progress.
 
-**What you review.** You review `behavior.md` and `decisions.md`. Architecture and implementation are deliberately left out: they drift as the code changes and would make the specs long. To steer them, set that up yourself, for example with architecture rules in your agent instructions, project skills or a code review step.
+**What you review.** You review `behavior.md` and `decisions.md`, with `flow.md` as a visual aid. Architecture and implementation are deliberately left out: they drift as the code changes and would make the specs long. To steer them, set that up yourself, for example with architecture rules in your agent instructions, project skills or a code review step.
+
+**Optional: a second look at the spec.** If the extra tokens are worth it to you, tell your agent in `AGENTS.md` or `CLAUDE.md` to have a sub-agent with fresh context check `behavior.md` before you approve it: anything you did not decide, anything you said that is missing, and anything a developer would have to guess.
 
 Project specifics (test command, commit conventions, ticket tracker) come from your project's agent instructions, such as `AGENTS.md` or `CLAUDE.md`.
 
@@ -74,6 +77,7 @@ minimal-spec builds on ideas from:
 - [OpenSpec](https://github.com/Fission-AI/OpenSpec): the requirement and scenario layout, and the cycle of changes merging into living specs.
 - [Gherkin](https://cucumber.io/docs/gherkin/): example tables for scenarios that differ only in values.
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/): the wording rules are inspired by it. minimal-spec does not use its controlled dictionary and does not claim compliance.
+- [Emmett's agent skills](https://github.com/event-driven-io/emmett/tree/main/.agents/skills) by Oskar Dudycz: questions that explain why they matter, asking about conflicting edits, and stopping when a requirement costs too much.
 
 ## License
 

@@ -34,6 +34,8 @@ When a sentence mixes an outcome with a mechanism, keep the outcome and move the
 
 ## Format
 
+Include only new and changed requirements, each written in full. Never copy unchanged ones: archive keeps them.
+
 ```markdown
 Merges into: items
 Removes: items: Old Requirement Name
@@ -60,10 +62,19 @@ The system must never save an invalid item.
 ```
 
 - **Requirement**: `### Requirement: <name>`, then one rule sentence with "must" or "never". The rule states the intent; scenarios illustrate it. The rule never lists cases, status codes or values that its scenarios or table already state: say it once, in the place a test reads it.
-- **Scenario**: `#### Scenario: <name>` with **WHEN** and **THEN** lines, and **GIVEN** only for a precondition the reader would not assume. Every requirement has at least one. Each scenario, and each table row, can become one test.
+- **Scenario**: `#### Scenario: <name>` with **WHEN** and **THEN** lines, and **GIVEN** only for a precondition the reader would not assume. Every requirement has at least one. Each scenario, and each table row, gets at least one test.
 - **Example table**: when scenarios differ only in values, write one scenario with `<placeholder>`s and a table directly under it, one row per case. When the steps differ, write a separate scenario. A row never hides a different flow in its result column.
 - **Terms**: a `### Terms` list at the top of a feature section defines every term a scenario relies on that a reader could read two ways. Define once, then use only that term.
 - Name people by role or as "user A", never real names.
+
+## Flow
+
+Write `flow.md` from `templates/flow.md` when the behavior has three or more states or branching steps, and link it from `behavior.md`. It is a separate file so the reader chooses when to open it.
+
+- Mermaid, one chart per flow, as large as the flow needs. Label states and steps in the words of the behavior.
+- A chart may omit detail, but never contradicts or adds to the behavior: every state, step and arrow matches a requirement in `behavior.md` or the current spec.
+- Check the charts whenever the behavior or a chart changes. Correct a chart that does not match; if the mismatch shows the behavior itself is unclear, ask.
+- If a change alters a flow that has a chart in `specs/<feature>/flow.md`, include the whole updated chart under the same name.
 
 ## Wording
 
@@ -76,4 +87,4 @@ Inspired by ASD-STE100 Simplified Technical English:
 
 ## Coverage
 
-Cover the boundaries of what someone observes, not their causes: "data is a day old", not "network error" or "timeout". At the limit, one past it, empty, missing, null, duplicate, not found, not allowed. If the code or the user does not settle a boundary, ask; do not invent it. Anything the user did not say is marked "(proposed)" until approved.
+Cover the boundaries of what someone observes, not their causes: "data is a day old", not "network error" or "timeout". At the limit, one past it, empty, missing, null, duplicate, not found, not allowed. Where two people or processes can change the same thing at once, cover what each of them sees. If the code or the user does not settle a boundary, ask; do not invent it. Anything the user did not say is marked "(proposed)" until approved.
