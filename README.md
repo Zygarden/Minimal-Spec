@@ -40,7 +40,7 @@ Five skills:
 
 The PR skill has the agent analyse the diff block by block and name the few blocks the reviewer must look at.
 
-Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, `decisions.md`, the why behind it, and `flow.md` when there is a flow to show. A term that several features use is defined in one and linked from the others, and `specs/map.md` draws those links so you can see which features rely on each other. `changes/` only holds work in progress.
+Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, `decisions.md`, the why behind it, and `flow.md` when there is a flow to show. `changes/` only holds work in progress.
 
 **What you review.** You review `behavior.md` and `decisions.md`, with `flow.md` as a visual aid. Architecture and implementation are deliberately left out: they drift as the code changes and would make the specs long. To steer them, set that up yourself, for example with architecture rules in your agent instructions, project skills or a code review step.
 
