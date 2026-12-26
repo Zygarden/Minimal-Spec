@@ -5,6 +5,6 @@
   "author": {
     "name": "Zygarden"
   },
-  "license": "MIT AND Apache-2.0",
+  "license": "MIT",
   "keywords": ["spec", "specification", "spec-driven-development", "behavior-driven-development", "specification-by-example", "workflow"]
 }
