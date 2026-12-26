@@ -2,15 +2,15 @@
 name: simplify
 description: >
   Use to find what finished code can do without: "simplify this", "clean this up", "is this
-  overbuilt?", or when change-apply reaches its simplify step. Looks for code that already exists
+  overbuilt?". Looks for code that already exists
   elsewhere, needless complexity and wasted work, and keeps behavior the same. For bugs, use code-review.
 ---
 
 # Simplifying code
 
-Answer one question: is it more than it needs to be? Never look for bugs.
+Answer one question: is it more than it needs to be? Never look for bugs. Report only, change nothing.
 
-If you wrote the code, hand this skill to a sub-agent with fresh context, if your agent supports them. Give it the diff, as a file if it cannot run git. The reader starts no agents of its own and only reports; the session that asked applies the findings.
+If you wrote the code, hand this skill to a sub-agent with fresh context, if your agent supports them. Give it the diff, as a file if it cannot run git. The reader starts no agents of its own.
 
 1. **Scope**: the diff you were given. Otherwise everything the branch changes since it left the default branch, with uncommitted and new files. Leave other code alone.
 2. **Read** the project's agent instructions and the code around the diff. Their style wins over yours.

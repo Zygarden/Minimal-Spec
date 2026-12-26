@@ -33,14 +33,14 @@ Seven skills:
 | Skill | Does |
 |---|---|
 | `change-start` | Shapes a change with you in `changes/<name>/`: brief, behavior, flowcharts, decisions, tasks. |
-| `change-apply` | Implements the tasks test-first in the workspace the brief names: current branch, new branch or worktree. Then runs `code-review` and `simplify`. |
+| `change-apply` | Implements the tasks test-first in the workspace the brief names: current branch, new branch or worktree. |
 | `code-review` | Finds bugs and broken project rules in finished work, each with a concrete example. |
 | `simplify` | Finds existing code to reuse, needless complexity and wasted work, without changing behavior. |
 | `change-archive` | Merges `behavior.md` into `specs/<feature>/spec.md` and does the same for `flow.md` and `decisions.md`, deletes the change, and commits. |
 | `spec-split` | Splits a feature that has grown too big into smaller ones, moving text without changing behavior. |
 | `pr` | Writes a pull request description with only what the reviewer must do beyond the usual review. |
 
-`change-apply` gives each review its own sub-agent, applies the findings itself and asks you only about those that would change behavior. Name other review tools in your agent instructions to use those instead.
+`code-review` and `simplify` only report, and work with or without a change. When they run, and what happens with the findings, is up to your agent instructions.
 
 The PR skill has the agent analyse the diff block by block and name the few blocks the reviewer must look at.
 

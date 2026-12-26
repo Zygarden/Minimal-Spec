@@ -2,8 +2,7 @@
 name: code-review
 description: >
   Use to check finished code for bugs and broken project rules: "review this", "review my branch",
-  "is this correct?", or when change-apply reaches its review step. Reports findings and changes
-  nothing. For code that works but is more than it needs to be, use simplify.
+  "is this correct?". Reports findings and changes nothing. For code that works but is more than it needs to be, use simplify.
 ---
 
 # Reviewing code

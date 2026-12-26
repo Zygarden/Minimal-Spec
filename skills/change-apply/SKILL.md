@@ -12,10 +12,7 @@ description: >
 Read `changes/<name>/brief.md`, `behavior.md` and `flow.md` (if there are any) and `tasks.md` first. If the name is unclear, list `changes/` and ask. Stop and ask if the brief's open questions or dependencies are unresolved, or if it has no `Workspace`. Work where `Workspace` says.
 
 1. **Implement** the task groups in order without stopping between them; stop only for what "While applying" below says. Write a failing test from a `behavior.md` scenario or table row, see it fail for the expected reason, then write the code. Each scenario and table row gets at least one test, at whatever level fits (unit, integration, end-to-end). Name tests in the words of the requirement and case, so they can be traced. Tick tasks off as they finish.
-2. **Review** once, after the last group, unless the user said they review it themselves. If the project's agent instructions name other review tools, use those instead.
-   - **Code review, then simplify**: run `../code-review/SKILL.md`, apply its findings, then run `../simplify/SKILL.md` on the result and apply those. Each always gets its own sub-agent; if your agent has none, do them yourself and say so.
-   - **Applying**: apply findings without asking, except those marked **changes behavior** or that "While applying" below says to ask about: collect them and ask the user about all of them at once, with your recommendation. Skip a finding that is wrong, and say why.
-   - **Second round**: AI reviewers always find another nitpick, so reviews can loop forever. Only if applying the findings changed the code substantially (new logic or a different approach, not many small fixes), only on what changed since the last review, and never a third.
+2. **Review**: unless the user said they review it themselves, run a code review after the last group with whatever review tool or skill the project uses.
 3. **Finish**: check every scenario and table row has at least one test, list any that cannot be automated as not verified, run the project's test command, and report the result as it is, including what you could not verify. Then say it is ready for `change-archive`.
 
 While applying:
