@@ -28,21 +28,25 @@ The system must never save an invalid item.
 
 ## Workflow
 
-Five skills:
+Seven skills:
 
 | Skill | Does |
 |---|---|
 | `change-start` | Shapes a change with you in `changes/<name>/`: brief, behavior, flowcharts, decisions, tasks. |
-| `change-apply` | Implements the tasks test-first in the workspace the brief names: current branch, new branch or worktree. |
+| `change-apply` | Implements the tasks test-first in the workspace the brief names: current branch, new branch or worktree. Then runs `code-review` and `simplify`. |
+| `code-review` | Finds bugs and broken project rules in finished work, each with a concrete example. |
+| `simplify` | Finds existing code to reuse, needless complexity and wasted work, without changing behavior. |
 | `change-archive` | Merges `behavior.md` into `specs/<feature>/spec.md` and does the same for `flow.md` and `decisions.md`, deletes the change, and commits. |
 | `spec-split` | Splits a feature that has grown too big into smaller ones, moving text without changing behavior. |
 | `pr` | Writes a pull request description with only what the reviewer must do beyond the usual review. |
+
+`change-apply` gives each review its own sub-agent, applies the findings itself and asks you only about those that would change behavior. Name other review tools in your agent instructions to use those instead.
 
 The PR skill has the agent analyse the diff block by block and name the few blocks the reviewer must look at.
 
 Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, `decisions.md`, the why behind it, and `flow.md` when there is a flow to show. `changes/` only holds work in progress.
 
-**What you review.** You review `behavior.md` and `decisions.md`, with `flow.md` as a visual aid. Architecture and implementation are deliberately left out: they drift as the code changes and would make the specs long. To steer them, set that up yourself, for example with architecture rules in your agent instructions, project skills or a code review step.
+**What you review.** You review `behavior.md` and `decisions.md`, with `flow.md` as a visual aid. Architecture and implementation are deliberately left out: they drift as the code changes and would make the specs long. To steer them, set that up yourself, for example with architecture rules in your agent instructions or project skills. `code-review` and `simplify` follow those rules too.
 
 **Optional: a second look at the spec.** If the extra tokens are worth it to you, tell your agent in `AGENTS.md` or `CLAUDE.md` to have a sub-agent with fresh context check `behavior.md` before you approve it: anything you did not decide, anything you said that is missing, and anything a developer would have to guess.
 
@@ -79,7 +83,8 @@ minimal-spec builds on ideas from:
 - [Gherkin](https://cucumber.io/docs/gherkin/): example tables for scenarios that differ only in values.
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/): the wording rules are inspired by it. minimal-spec does not use its controlled dictionary and does not claim compliance.
 - [Emmett's agent skills](https://github.com/event-driven-io/emmett/tree/main/.agents/skills) by Oskar Dudycz: questions that explain why they matter, asking about conflicting edits, and stopping when a requirement costs too much.
+- [Anthropic's open plugins](https://github.com/anthropics/claude-plugins-official): `code-review` and `simplify` are adapted from `code-review` and `code-simplifier`.
 
 ## License
 
-MIT
+MIT, except `skills/code-review` and `skills/simplify`: Apache 2.0, see the `LICENSE` in each.

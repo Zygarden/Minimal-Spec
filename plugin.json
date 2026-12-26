@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "minimal-spec",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Behavior-spec-driven changes with specs short enough to review in a minute: rules, example tables, plain wording.",
   "author": {
     "name": "Zygarden"
   },
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0",
   "keywords": ["spec", "specification", "spec-driven-development", "behavior-driven-development", "specification-by-example", "workflow"]
 }
