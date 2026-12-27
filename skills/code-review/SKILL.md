@@ -9,9 +9,9 @@ description: >
 
 Answer one question: is it wrong? Report only, change nothing.
 
-If you wrote the code, hand this skill to a sub-agent with fresh context, if your agent supports them. Give it the diff, as a file if it cannot run git, and where the agreed behavior is. The reviewer starts no agents of its own.
+If you wrote the code, hand this skill to a sub-agent with fresh context, if your agent supports them. Give it the diff with new files included, as a file if it cannot run git, and where the agreed behavior is. The reviewer starts no agents of its own.
 
-1. **Scope**: the diff you were given. Otherwise everything the branch changes since it left the default branch, with uncommitted and new files.
+1. **Scope**: the diff you were given. Otherwise everything the branch changes since it left the default branch, or on the default branch itself what is not pushed yet, with uncommitted and new files.
 2. **Read** the agreed behavior (`behavior.md`, the spec, or the task), the project's agent instructions for the changed files, and the code around the diff that you need to prove a finding.
 
 ## The bar
