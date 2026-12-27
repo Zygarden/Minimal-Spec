@@ -34,19 +34,19 @@ Seven skills:
 |---|---|
 | `change-start` | Shapes a change with you in `changes/<name>/`: brief, behavior, flowcharts, decisions, tasks. |
 | `change-apply` | Implements the tasks test-first in the workspace the brief names: current branch, new branch or worktree. |
-| `code-review` | Finds bugs and broken project rules in finished work, each with a concrete example. |
-| `simplify` | Finds existing code to reuse, needless complexity and wasted work, without changing behavior. |
+| `inspect` | Finds bugs and broken project rules in finished work, each with a concrete example. |
+| `declutter` | Finds existing code to reuse, needless complexity and wasted work, without changing behavior. |
 | `change-archive` | Merges `behavior.md` into `specs/<feature>/spec.md` and does the same for `flow.md` and `decisions.md`, deletes the change, and commits. |
 | `spec-split` | Splits a feature that has grown too big into smaller ones, moving text without changing behavior. |
 | `pr` | Writes a pull request description with only what the reviewer must do beyond the usual review. |
 
-`code-review` and `simplify` only report, and work with or without a change. When they run, and what happens with the findings, is up to your agent instructions.
+`inspect` and `declutter` only report, and work with or without a change. When they run, and what happens with the findings, is up to your agent instructions.
 
 The PR skill has the agent analyse the diff block by block and name the few blocks the reviewer must look at.
 
 Each feature folder in `specs/` holds `spec.md`, the behavior as it is now, `decisions.md`, the why behind it, and `flow.md` when there is a flow to show. `changes/` only holds work in progress.
 
-**What you review.** You review `behavior.md` and `decisions.md`, with `flow.md` as a visual aid. Architecture and implementation are deliberately left out: they drift as the code changes and would make the specs long. To steer them, set that up yourself, for example with architecture rules in your agent instructions or project skills. `code-review` and `simplify` follow those rules too.
+**What you review.** You review `behavior.md` and `decisions.md`, with `flow.md` as a visual aid. Architecture and implementation are deliberately left out: they drift as the code changes and would make the specs long. To steer them, set that up yourself, for example with architecture rules in your agent instructions or project skills. `inspect` and `declutter` follow those rules too.
 
 **Optional: a second look at the spec.** If the extra tokens are worth it to you, tell your agent in `AGENTS.md` or `CLAUDE.md` to have a sub-agent with fresh context check `behavior.md` before you approve it: anything you did not decide, anything you said that is missing, and anything a developer would have to guess.
 

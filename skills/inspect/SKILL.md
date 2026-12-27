@@ -1,11 +1,11 @@
 ---
-name: code-review
+name: inspect
 description: >
   Use to check finished code for bugs and broken project rules: "review this", "review my branch",
-  "is this correct?". Reports findings and changes nothing. For code that works but is more than it needs to be, use simplify.
+  "is this correct?". Reports findings and changes nothing. For code that works but is more than it needs to be, use declutter.
 ---
 
-# Reviewing code
+# Inspecting code
 
 Answer one question: is it wrong? Report only, change nothing.
 
