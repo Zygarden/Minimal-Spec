@@ -1,12 +1,12 @@
 ---
-name: declutter
+name: simplify
 description: >
   Use to find what finished code can do without: "simplify this", "clean this up", "is this
   overbuilt?". Looks for code that already exists
-  elsewhere, needless complexity and wasted work, and keeps behavior the same. For bugs, use inspect.
+  elsewhere, needless complexity and wasted work, and keeps behavior the same. For bugs, use review-code.
 ---
 
-# Decluttering code
+# Simplifying code
 
 Answer one question: is it more than it needs to be? Never look for bugs. Report only, change nothing.
 
