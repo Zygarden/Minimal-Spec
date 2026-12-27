@@ -83,7 +83,6 @@ minimal-spec builds on ideas from:
 - [Gherkin](https://cucumber.io/docs/gherkin/): example tables for scenarios that differ only in values.
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/): the wording rules are inspired by it. minimal-spec does not use its controlled dictionary and does not claim compliance.
 - [Emmett's agent skills](https://github.com/event-driven-io/emmett/tree/main/.agents/skills) by Oskar Dudycz: questions that explain why they matter, asking about conflicting edits, and stopping when a requirement costs too much.
-- [Anthropic's open plugins](https://github.com/anthropics/claude-plugins-official): `code-review` and `simplify` are inspired by `code-review` and `code-simplifier`.
 
 ## License
 
