@@ -28,5 +28,3 @@ An empty list is a good result.
 ## The report
 
 Each finding: file and line (in the file, not in the diff), what goes wrong with the example or the quoted rule, and the fix. Mark it **changes behavior** when the fix would change the agreed behavior, or settle something it leaves open. A fix that makes the code do what was agreed does not.
-
-Then list the critical and risky parts of the diff by name, judged as "What to look at" in `../pr/SKILL.md` says. The rest is routine: say so in one line.
